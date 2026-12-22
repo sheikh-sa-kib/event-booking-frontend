@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'SeatLock — Contention-Proof Event Booking',
+  title: 'SeatLock | Contention-Proof Event Booking',
   description: 'Event booking system demonstrating database concurrency, row-level locking, and idempotency.',
 };
 
