@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useRef, useState, useCallback, useEffect } from 'react';
-import { Seat, SeatData } from './Seat';
+import { Seat, SeatData, TIER_CLASSES } from './Seat';
 import { StageBar } from './StageBar';
 import { curveOffset } from '@/lib/seatGeometry';
 
@@ -22,6 +22,8 @@ export function SeatMap({
 }: SeatMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [focusedCoord, setFocusedCoord] = useState<{ row: number; col: number } | null>(null);
+
+  const prices = useMemo(() => [...new Set(seats.map((s) => s.priceCents))].sort((a, b) => b - a), [seats]);
 
   // Group seats by rowLabel
   const rows = useMemo(() => {
@@ -126,11 +128,12 @@ export function SeatMap({
   return (
     <div className="w-full flex flex-col items-center select-none">
       {/* Mobile view controls */}
-      <div className="md:hidden w-full flex justify-end px-4 py-1">
+      <div className="md:hidden w-full flex items-center justify-between px-4 py-1">
+        <span className="text-[13px] text-[var(--color-muted)]">Swipe to see all seats</span>
         <button
           type="button"
           onClick={handleResetView}
-          className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-brass)] hover:underline"
+          className="text-[11px] tabular-nums text-[var(--color-primary)] hover:underline"
         >
           Reset view
         </button>
@@ -139,7 +142,7 @@ export function SeatMap({
       {/* Overflow container for horizontal pan on small devices */}
       <div
         ref={containerRef}
-        className="w-full overflow-x-auto pb-6 scrollbar-thin scrollbar-thumb-[var(--color-house-raised)]"
+        className="w-full overflow-x-auto pb-6 scrollbar-thin scrollbar-thumb-[var(--color-surface)]"
         tabIndex={0}
         role="grid"
         aria-label="Auditorium Seating Grid"
@@ -167,7 +170,7 @@ export function SeatMap({
                   className="flex items-center justify-center transition-transform duration-150"
                 >
                   {/* Left row label */}
-                  <span className="w-6 text-right pr-2 text-[12px] font-[family-name:var(--font-register)] font-bold text-[var(--color-bone-faint)]">
+                  <span className="w-6 text-right pr-2 text-[12px] tabular-nums font-bold text-[var(--color-faint)]">
                     {rowObj.label}
                   </span>
 
@@ -191,6 +194,7 @@ export function SeatMap({
                               onToggle={onToggleSeat}
                               ariaRowIndex={rowIndex + 1}
                               ariaColIndex={seatIndex + 1}
+                              tier={Math.min(prices.indexOf(seat.priceCents), TIER_CLASSES.length - 1)}
                             />
                           </div>
                         </React.Fragment>
@@ -199,7 +203,7 @@ export function SeatMap({
                   </div>
 
                   {/* Right row label */}
-                  <span className="w-6 text-left pl-2 text-[12px] font-[family-name:var(--font-register)] font-bold text-[var(--color-bone-faint)]">
+                  <span className="w-6 text-left pl-2 text-[12px] tabular-nums font-bold text-[var(--color-faint)]">
                     {rowObj.label}
                   </span>
                 </div>
@@ -208,27 +212,29 @@ export function SeatMap({
           </div>
 
           {/* Seat status legend per Design.md §6.1 & §6.3 */}
-          <div className="mt-8 pt-4 border-t border-[var(--color-house-raised)] flex flex-wrap items-center justify-center gap-6 text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)]">
+          <div className="mt-8 pt-4 border-t border-[var(--color-line)] flex flex-wrap items-center justify-center gap-6 text-[12px] tabular-nums text-[var(--color-muted)]">
+            {prices.map((price, i) => (
+              <div key={price} className="flex items-center gap-2">
+                <div className={`w-[18px] h-[18px] rounded-[6px] border ${TIER_CLASSES[Math.min(i, TIER_CLASSES.length - 1)]}`} />
+                <span>৳{(price / 100).toLocaleString('en-US')}</span>
+              </div>
+            ))}
             <div className="flex items-center gap-2">
-              <div className="w-[18px] h-[18px] rounded-[var(--radius-hw)] border border-[var(--color-bone-faint)]" />
-              <span>Available</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-[18px] h-[18px] rounded-[var(--radius-hw)] bg-[var(--color-brass)] text-[var(--color-house)] flex items-center justify-center text-[10px] font-bold">
+              <div className="w-[18px] h-[18px] rounded-[6px] bg-[var(--color-primary)] text-[var(--color-surface)] flex items-center justify-center text-[10px] font-bold">
                 ✓
               </div>
               <span>Selected</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-[18px] h-[18px] rounded-[var(--radius-hw)] bg-[var(--color-seat-mine)] seat-perforated-edge" />
+              <div className="w-[18px] h-[18px] rounded-[6px] bg-[var(--color-seat-mine)]" />
               <span>Held by you</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-[18px] h-[18px] rounded-[var(--radius-hw)] bg-[var(--color-seat-gone)] opacity-75" />
+              <div className="w-[18px] h-[18px] rounded-[6px] bg-[var(--color-seat-gone)]" />
               <span>Held by others</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-[18px] h-[18px] rounded-[var(--radius-hw)] bg-[var(--color-seat-gone)] opacity-60 relative seat-punched-hole" />
+              <div className="w-[18px] h-[18px] rounded-[6px] bg-[var(--color-seat-gone)] opacity-60" />
               <span>Sold</span>
             </div>
           </div>

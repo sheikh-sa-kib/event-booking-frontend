@@ -9,8 +9,8 @@ function safeNext(next?: string): string {
 }
 
 const inputClass =
-  'w-full px-3 py-2.5 bg-[var(--color-house-sunk)] border border-[var(--color-house-raised)] rounded-[var(--radius-hw)] text-[14px] text-[var(--color-bone)] focus:outline-none focus:border-[var(--color-brass)]';
-const labelClass = 'flex flex-col gap-1.5 text-[13px] text-[var(--color-bone-dim)]';
+  'w-full px-3 py-2.5 bg-[var(--color-surface)] border border-[var(--color-line)] rounded-[var(--radius-hw)] text-[16px] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-primary)]';
+const labelClass = 'flex flex-col gap-1.5 text-[13px] text-[var(--color-muted)]';
 
 export function AuthForm({ mode, next }: { mode: 'sign-in' | 'sign-up'; next?: string | undefined }) {
   const isSignUp = mode === 'sign-up';
@@ -53,9 +53,9 @@ export function AuthForm({ mode, next }: { mode: 'sign-in' | 'sign-up'; next?: s
     <main className="w-full min-h-[80vh] flex items-center justify-center px-4 py-10">
       <form
         onSubmit={handleSubmit}
-        className="max-w-md w-full p-8 bg-[var(--color-house-raised)] border border-[var(--color-house-sunk)] rounded-[var(--radius-hw)] flex flex-col gap-4 font-[family-name:var(--font-interface)]"
+        className="max-w-md w-full p-8 bg-[var(--color-surface)] border border-[var(--color-line)] rounded-[var(--radius-sf)] flex flex-col gap-4 font-[family-name:var(--font-interface)]"
       >
-        <h1 className="text-[26px] font-semibold text-[var(--color-bone)] font-[family-name:var(--font-display)]">
+        <h1 className="text-[26px] font-semibold text-[var(--color-ink)] font-[family-name:var(--font-display)]">
           {isSignUp ? 'Create an account' : 'Sign in'}
         </h1>
 
@@ -90,16 +90,16 @@ export function AuthForm({ mode, next }: { mode: 'sign-in' | 'sign-up'; next?: s
         <button
           type="submit"
           disabled={pending}
-          className="mt-2 py-3 bg-[var(--color-brass)] hover:bg-[var(--color-brass-bright)] disabled:opacity-50 text-[var(--color-house)] font-semibold rounded-[var(--radius-hw)] transition-colors text-[14px]"
+          className="mt-2 py-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-strong)] disabled:opacity-50 text-[var(--color-surface)] font-semibold rounded-[var(--radius-hw)] transition-colors text-[14px]"
         >
           {pending ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
         </button>
 
-        <p className="text-[13px] text-[var(--color-bone-dim)] text-center">
+        <p className="text-[13px] text-[var(--color-muted)] text-center">
           {isSignUp ? 'Already have an account?' : 'New here?'}{' '}
           <Link
             href={next ? `${other}?next=${encodeURIComponent(next)}` : other}
-            className="text-[var(--color-brass)] hover:underline"
+            className="text-[var(--color-primary)] hover:underline"
           >
             {isSignUp ? 'Sign in' : 'Create an account'}
           </Link>

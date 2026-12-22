@@ -28,7 +28,7 @@ export function StatBar({
       {/* 4px horizontal stacked bar */}
       <div
         className={clsx(
-          'w-full bg-[var(--color-house-sunk)] rounded-[var(--radius-hw)] overflow-hidden flex',
+          'w-full bg-[var(--color-sunk)] rounded-[var(--radius-hw)] overflow-hidden flex',
           heightClass
         )}
       >
@@ -45,7 +45,7 @@ export function StatBar({
         {heldPercent > 0 && (
           <div
             style={{ width: `${heldPercent}%` }}
-            className="bg-[var(--color-brass)] transition-all duration-300"
+            className="bg-[var(--color-primary)] transition-all duration-300"
             title={`Held: ${held} (${heldPercent}%)`}
           />
         )}
@@ -62,13 +62,13 @@ export function StatBar({
 
       {/* Optional detail labels for dashboards */}
       {showLabels && (
-        <div className="flex items-center justify-between text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)]">
+        <div className="flex items-center justify-between text-[11px] tabular-nums text-[var(--color-muted)]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[var(--color-seat-mine)] inline-block" />
             {available} available
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-brass)] inline-block" />
+            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] inline-block" />
             {held} held
           </span>
           <span className="flex items-center gap-1.5">

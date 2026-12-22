@@ -21,7 +21,15 @@ interface SeatProps {
   onToggle: (seat: SeatData) => void;
   ariaRowIndex: number;
   ariaColIndex: number;
+  tier?: number;
 }
+
+/** Available-seat colours, dearest price first. */
+export const TIER_CLASSES = [
+  'border-[#B7791F] bg-[#FFF0C9]',
+  'border-[#6D5FE0] bg-[#E6E3FC]',
+  'border-[#8A87A6] bg-white',
+];
 
 export const Seat = memo(function Seat({
   seat,
@@ -31,6 +39,7 @@ export const Seat = memo(function Seat({
   onToggle,
   ariaRowIndex,
   ariaColIndex,
+  tier = TIER_CLASSES.length - 1,
 }: SeatProps) {
   const [isHovered, setIsHovered] = useState(false);
   const formattedPrice = `৳${(seat.priceCents / 100).toLocaleString('en-US')}`;
@@ -60,7 +69,7 @@ export const Seat = memo(function Seat({
 
   return (
     <div
-      className="relative p-[5px] flex items-center justify-center select-none"
+      className="relative p-[4px] flex items-center justify-center select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -74,31 +83,16 @@ export const Seat = memo(function Seat({
         disabled={!isInteractive}
         onClick={handleClick}
         className={clsx(
-          // Base dimensions: 22px visual square, 2px radius
-          'relative w-[22px] h-[22px] rounded-[var(--radius-hw)] flex items-center justify-center transition-all duration-150 text-[10px] font-[family-name:var(--font-register)] font-semibold cursor-pointer',
+          'relative w-[24px] h-[24px] rounded-[7px] flex items-center justify-center transition-colors duration-150 text-[10px] tabular-nums font-bold',
 
-          // Available
-          isAvailable &&
-            !isSelected &&
-            'border border-[var(--color-bone-faint)] bg-transparent hover:bg-[rgba(241,237,230,0.08)] hover:border-[var(--color-brass)]',
-
-          // Selected
-          isSelected &&
-            'bg-[var(--color-brass)] text-[var(--color-house)] border-none -translate-y-[2px] shadow-sm',
-
-          // Held by me (perforated bottom edge)
-          isHeldByMe &&
-            !isSelected &&
-            'bg-[var(--color-seat-mine)] text-[var(--color-house)] seat-perforated-edge border-none cursor-default',
-
-          // Held by others (dimmed, no hole)
-          isHeldByOther && 'bg-[var(--color-seat-gone)] text-transparent border-none cursor-not-allowed opacity-75',
-
-          // Sold (dimmed + punched hole knocked out)
-          isSold && 'bg-[var(--color-seat-gone)] text-transparent border-none seat-punched-hole cursor-not-allowed opacity-60',
+          isAvailable && !isSelected && `border ${TIER_CLASSES[tier]} text-[var(--color-ink)] hover:border-2 hover:border-[var(--color-primary)]`,
+          isSelected && 'bg-[var(--color-primary)] text-white -translate-y-[2px] shadow-md',
+          isHeldByMe && !isSelected && 'bg-[var(--color-seat-mine)] text-white cursor-default',
+          isHeldByOther && 'bg-[var(--color-seat-gone)] cursor-not-allowed',
+          isSold && 'bg-[var(--color-seat-gone)] opacity-60 cursor-not-allowed',
 
           // Pending in-flight mutation
-          isPending && 'border-2 border-dashed border-[var(--color-brass)] bg-[rgba(200,149,46,0.15)] text-[var(--color-brass-bright)]',
+          isPending && 'border-2 border-dashed border-[var(--color-primary)] bg-[rgba(200,149,46,0.15)] text-[var(--color-primary-strong)]',
 
           // Just taken crimson pulse
           isJustTaken && 'pulse-taken'
@@ -110,7 +104,7 @@ export const Seat = memo(function Seat({
         ) : isHeldByMe ? (
           <span>{seat.seatNumber}</span>
         ) : isHovered && isAvailable ? (
-          <span className="text-[var(--color-bone)] text-[9px]">{seat.seatNumber}</span>
+          <span>{seat.seatNumber}</span>
         ) : null}
       </button>
 
@@ -118,10 +112,10 @@ export const Seat = memo(function Seat({
       {isHovered && (
         <div
           role="tooltip"
-          className="absolute bottom-full mb-1.5 px-2 py-0.5 bg-[var(--color-house-raised)] border border-[var(--color-bone-faint)] rounded-[var(--radius-hw)] shadow-lg pointer-events-none z-30 whitespace-nowrap"
+          className="absolute bottom-full mb-1.5 px-2 py-0.5 bg-[var(--color-ink)] text-white rounded-[var(--radius-hw)] shadow-lg pointer-events-none z-30 whitespace-nowrap"
         >
-          <span className="font-[family-name:var(--font-register)] text-[11px] text-[var(--color-bone)]">
-            {seat.label} · <span className="text-[var(--color-brass-bright)] font-semibold">{formattedPrice}</span>
+          <span className="tabular-nums text-[12px]">
+            {seat.label} · <span className="text-[var(--color-marigold)] font-semibold">{formattedPrice}</span>
           </span>
         </div>
       )}

@@ -61,14 +61,14 @@ export default function PerformanceTelemetryPage({
       <div className="mb-6 flex items-center justify-between">
         <Link
           href="/organizer"
-          className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)] hover:text-[var(--color-brass-bright)] transition-colors inline-flex items-center gap-1"
+          className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-muted)] hover:text-[var(--color-primary-strong)] transition-colors inline-flex items-center gap-1"
         >
           ← Back to Organizer Console
         </Link>
         {event && (
           <Link
             href={`/events/${event.slug}`}
-            className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-brass)] hover:underline"
+            className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-primary)] hover:underline"
           >
             Open Live Seat Map →
           </Link>
@@ -78,18 +78,18 @@ export default function PerformanceTelemetryPage({
       {isEventLoading || isStatsLoading ? (
         <div className="py-24 text-center">
           <div className="sweep-line w-48 mx-auto h-[2px] mb-4" />
-          <span className="font-[family-name:var(--font-register)] text-[13px] text-[var(--color-bone-dim)]">
+          <span className="tabular-nums text-[13px] text-[var(--color-muted)]">
             Connecting to live telemetry feed…
           </span>
         </div>
       ) : error || !stats || !event ? (
-        <div className="p-8 bg-[var(--color-house-raised)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-center">
+        <div className="p-8 bg-[var(--color-surface)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-center">
           <p className="text-[14px] text-[var(--color-danger)] mb-4 font-[family-name:var(--font-interface)]">
             Could not load telemetry for performance: {slug}
           </p>
           <Link
             href="/organizer"
-            className="inline-block py-2.5 px-6 bg-[var(--color-brass)] hover:bg-[var(--color-brass-bright)] text-[var(--color-house)] font-semibold rounded-[var(--radius-sm)] text-[13px]"
+            className="inline-block py-2.5 px-6 bg-[var(--color-primary)] hover:bg-[var(--color-primary-strong)] text-[var(--color-surface)] font-semibold rounded-[var(--radius-sm)] text-[13px]"
           >
             Return to Console
           </Link>
@@ -97,15 +97,12 @@ export default function PerformanceTelemetryPage({
       ) : (
         <div className="flex flex-col gap-8">
           {/* Header */}
-          <div className="border-b border-[var(--color-house-raised)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="border-b border-[var(--color-line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-semibold uppercase tracking-widest mb-1">
-                Live Performance Telemetry
-              </div>
-              <h1 className="text-[32px] sm:text-[40px] font-semibold text-[var(--color-bone)] font-[family-name:var(--font-display)]">
+              <h1 className="text-[32px] sm:text-[40px] font-semibold text-[var(--color-ink)] font-[family-name:var(--font-display)]">
                 {event.title}
               </h1>
-              <p className="text-[14px] text-[var(--color-bone-dim)] mt-1 font-[family-name:var(--font-interface)]">
+              <p className="text-[14px] text-[var(--color-muted)] mt-1 font-[family-name:var(--font-interface)]">
                 {new Date(event.startsAt).toLocaleDateString('en-US', {
                   weekday: 'long',
                   day: 'numeric',
@@ -117,16 +114,16 @@ export default function PerformanceTelemetryPage({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 bg-[var(--color-house-raised)] border border-[var(--color-house-sunk)] px-4 py-2 rounded-[var(--radius-hw)] text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone)] self-start md:self-auto">
+            <div className="flex items-center gap-2 bg-[var(--color-surface)] border border-[var(--color-line)] px-4 py-2 rounded-[var(--radius-hw)] text-[12px] tabular-nums text-[var(--color-ink)] self-start md:self-auto">
               <span className="w-2 h-2 rounded-full bg-[var(--color-ok)] shadow-[0_0_6px_rgba(111,214,182,0.8)]" />
               <span>Live · 5s Poll</span>
             </div>
           </div>
 
           {/* Large StatBar */}
-          <div className="p-6 sm:p-8 bg-[var(--color-house-raised)] border border-[var(--color-house-sunk)] rounded-[var(--radius-hw)] shadow-2xl flex flex-col gap-6">
+          <div className="p-6 sm:p-8 bg-[var(--color-surface)] border border-[var(--color-line)] rounded-[var(--radius-hw)] shadow-sm flex flex-col gap-6">
             <div>
-              <div className="text-[13px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-bold uppercase tracking-wider mb-2">
+              <div className="text-[13px] tabular-nums text-[var(--color-primary)] font-bold mb-2">
                 Real-Time Auditorium Status
               </div>
               <StatBar
@@ -140,39 +137,39 @@ export default function PerformanceTelemetryPage({
             </div>
 
             {/* Metrics Breakdown Matrix */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-[var(--color-house-sunk)] pt-6">
-              <div className="p-4 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-                <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-[var(--color-line)] pt-6">
+              <div className="p-4 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+                <div className="text-[11px] tabular-nums text-[var(--color-faint)]">
                   Available Free
                 </div>
-                <div className="text-[28px] font-bold text-[var(--color-seat-mine)] font-[family-name:var(--font-register)] mt-1">
+                <div className="text-[28px] font-bold text-[var(--color-seat-mine)] tabular-nums mt-1">
                   {stats.available}
                 </div>
               </div>
 
-              <div className="p-4 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-                <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider">
+              <div className="p-4 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+                <div className="text-[11px] tabular-nums text-[var(--color-faint)]">
                   Active Holds
                 </div>
-                <div className="text-[28px] font-bold text-[var(--color-brass)] font-[family-name:var(--font-register)] mt-1">
+                <div className="text-[28px] font-bold text-[var(--color-primary)] tabular-nums mt-1">
                   {stats.held}
                 </div>
               </div>
 
-              <div className="p-4 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-                <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider">
+              <div className="p-4 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+                <div className="text-[11px] tabular-nums text-[var(--color-faint)]">
                   Confirmed Sold
                 </div>
-                <div className="text-[28px] font-bold text-[var(--color-bone)] font-[family-name:var(--font-register)] mt-1">
+                <div className="text-[28px] font-bold text-[var(--color-ink)] tabular-nums mt-1">
                   {stats.booked}
                 </div>
               </div>
 
-              <div className="p-4 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-                <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider">
+              <div className="p-4 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+                <div className="text-[11px] tabular-nums text-[var(--color-faint)]">
                   Gross Revenue
                 </div>
-                <div className="text-[28px] font-bold text-[var(--color-brass-bright)] font-[family-name:var(--font-register)] mt-1">
+                <div className="text-[28px] font-bold text-[var(--color-primary-strong)] tabular-nums mt-1">
                   ৳{(stats.revenueCents / 100).toFixed(0)}
                 </div>
               </div>

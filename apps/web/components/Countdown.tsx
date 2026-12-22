@@ -69,7 +69,7 @@ export function Countdown({
   // > 120s: bone
   // <= 120s: warn
   // <= 30s: danger
-  let colorClass = 'text-[var(--color-bone)]';
+  let colorClass = 'text-[var(--color-ink)]';
   if (remainingSec <= 30) {
     colorClass = 'text-[var(--color-danger)]';
   } else if (remainingSec <= 120) {
@@ -78,7 +78,7 @@ export function Countdown({
 
   return (
     <div
-      className={`font-[family-name:var(--font-register)] font-semibold tracking-widest tabular-nums transition-colors duration-600 ${colorClass} ${className}`}
+      className={`tabular-nums font-semibold tabular-nums transition-colors duration-600 ${colorClass} ${className}`}
       aria-live="polite"
       aria-label={`${minutes} minutes and ${seconds} seconds remaining on hold`}
     >

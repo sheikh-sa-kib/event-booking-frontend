@@ -1,6 +1,6 @@
-import React from 'react';
 import Link from 'next/link';
 import { clsx } from 'clsx';
+import { Poster } from './Poster';
 import { StatBar } from './StatBar';
 
 export interface EventCardData {
@@ -24,90 +24,51 @@ export interface EventCardData {
   availableSeats: number;
 }
 
-interface EventCardProps {
-  event: EventCardData;
-}
+const taka = (cents: number) => `৳${(cents / 100).toLocaleString('en-US')}`;
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({ event, featured = false }: { event: EventCardData; featured?: boolean }) {
   const date = new Date(event.startsAt);
-  const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
-  const dayNumber = date.toLocaleDateString('en-US', { day: '2-digit' });
-  const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
-  const formattedTime = date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-
+  const when = `${date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, ${date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
   const isSoldOut = event.availableSeats <= 0;
-  const priceRange =
-    event.minPriceCents === event.maxPriceCents
-      ? `৳${(event.minPriceCents / 100).toLocaleString('en-US')}`
-      : `৳${(event.minPriceCents / 100).toLocaleString('en-US')} – ৳${(event.maxPriceCents / 100).toLocaleString('en-US')}`;
+  const state =
+    event.status === 'completed' ? 'Ended' : event.status === 'paused' ? 'Sales paused' : isSoldOut ? 'Sold out' : null;
 
   return (
     <Link
       href={`/events/${event.slug || event.id}`}
       className={clsx(
-        'group block w-full border-b border-[var(--color-house-raised)] py-5 px-4 transition-colors duration-150',
-        'hover:bg-[var(--color-house-raised)] focus-visible:bg-[var(--color-house-raised)]',
-        isSoldOut && 'opacity-60 grayscale'
+        'group flex flex-col overflow-hidden rounded-[var(--radius-sf)] border border-[var(--color-line)] bg-[var(--color-surface)] transition-[border-color,box-shadow] duration-200 hover:border-[var(--color-primary)] hover:shadow-[0_12px_32px_-16px_rgba(66,49,212,0.45)]',
+        featured && 'sm:col-span-2 lg:col-span-3 md:flex-row'
       )}
     >
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        {/* Left: Date calendar tab + Event details */}
-        <div className="flex items-start sm:items-center gap-5">
-          {/* Calendar tab (Martian Mono stacked) */}
-          <div
-            className={clsx(
-              'flex flex-col items-center justify-center w-14 py-2 rounded-[var(--radius-hw)] font-[family-name:var(--font-register)] border transition-colors duration-150',
-              isSoldOut
-                ? 'bg-[var(--color-house-sunk)] border-[var(--color-bone-faint)] text-[var(--color-bone-faint)]'
-                : 'bg-[var(--color-house-sunk)] border-[var(--color-brass-sunk)] text-[var(--color-brass)] group-hover:border-[var(--color-brass-bright)] group-hover:text-[var(--color-brass-bright)]'
-            )}
-          >
-            <span className="text-[10px] tracking-wider font-medium leading-none">{dayOfWeek}</span>
-            <span className="text-[18px] font-bold my-0.5 leading-none">{dayNumber}</span>
-            <span className="text-[10px] tracking-wider font-medium leading-none">{month}</span>
-          </div>
+      <Poster
+        slug={event.slug}
+        className={clsx('w-full', featured ? 'aspect-[5/3] md:aspect-auto md:w-[55%] md:min-h-[320px]' : 'aspect-[5/3]', state && 'grayscale')}
+      />
+      <div className={clsx('flex flex-1 flex-col gap-3 p-5', featured && 'md:justify-center md:p-10')}>
+        <p className="text-[14px] font-semibold text-[var(--color-primary)]">{when}</p>
+        <h2 className={clsx('font-bold leading-tight', featured ? 'text-[28px] sm:text-[36px]' : 'text-[20px]')}>{event.title}</h2>
+        <p className="text-[14px] text-[var(--color-muted)]">
+          {event.venue.name}, {event.venue.city}
+        </p>
+        {featured && event.description && (
+          <p className="max-w-prose text-[15px] leading-relaxed text-[var(--color-muted)]">{event.description}</p>
+        )}
 
-          {/* Title & Venue / Time / Price */}
-          <div className="flex flex-col gap-1">
-            <h2 className="text-[18px] sm:text-[20px] font-semibold text-[var(--color-bone)] group-hover:text-[var(--color-brass-bright)] transition-colors line-clamp-1">
-              {event.title}
-            </h2>
-            <div className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)] flex flex-wrap items-center gap-x-2">
-              <span>{event.venue.name}, {event.venue.city}</span>
-              <span>·</span>
-              <span>{formattedTime}</span>
-            </div>
-            <div className="text-[13px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-semibold mt-0.5">
-              {priceRange}
-            </div>
+        <div className="mt-auto flex flex-col gap-2 pt-2 md:mt-0">
+          <div className="flex items-baseline justify-between gap-3 text-[14px]">
+            <span className="font-semibold tabular-nums">From {taka(event.minPriceCents)}</span>
+            <span className={clsx('tabular-nums', state ? 'font-semibold text-[var(--color-danger)]' : 'text-[var(--color-muted)]')}>
+              {state ?? `${event.availableSeats} of ${event.totalSeats} seats left`}
+            </span>
           </div>
+          <StatBar total={event.totalSeats} available={event.availableSeats} held={event.heldSeats} booked={event.bookedSeats} heightClass="h-1.5" />
         </div>
-
-        {/* Right: Availability stat bar */}
-        <div className="w-full sm:w-48 flex flex-col items-start sm:items-end justify-center pl-19 sm:pl-0">
-          <div className="text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone)] mb-1">
-            {isSoldOut ? (
-              <span className="text-[var(--color-danger)] font-semibold">Sold out</span>
-            ) : (
-              <span>
-                <strong className="text-[var(--color-seat-mine)] font-bold">{event.availableSeats}</strong> of {event.totalSeats} seats left
-              </span>
-            )}
-          </div>
-          <div className="w-full">
-            <StatBar
-              total={event.totalSeats}
-              available={event.availableSeats}
-              held={event.heldSeats}
-              booked={event.bookedSeats}
-              heightClass="h-1"
-            />
-          </div>
-        </div>
+        {featured && !state && (
+          <span className="mt-3 self-start rounded-[var(--radius-hw)] bg-[var(--color-primary)] px-5 py-3 text-[15px] font-semibold text-white transition-colors group-hover:bg-[var(--color-primary-strong)]">
+            Choose seats
+          </span>
+        )}
       </div>
     </Link>
   );

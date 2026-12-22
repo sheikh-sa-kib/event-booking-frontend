@@ -8,6 +8,7 @@ import { WaitlistPanel } from '@/components/WaitlistPanel';
 import { SeatMap } from '@/components/SeatMap';
 import { SelectionFooter } from '@/components/SelectionFooter';
 import { useSelectionStore, SelectedSeat } from '@/lib/store';
+import { Poster } from '@/components/Poster';
 import { SeatData } from '@/components/Seat';
 
 interface EventDetail {
@@ -190,35 +191,36 @@ export default function EventPage({ params }: { params: Promise<{ id: string }> 
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)] hover:text-[var(--color-brass-bright)] transition-colors"
+            className="inline-flex items-center gap-1 text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-muted)] hover:text-[var(--color-primary-strong)] transition-colors"
           >
             ← Back to all performances
           </Link>
         </div>
 
         {/* Event Header */}
+        {event && <Poster slug={event.slug} className="mb-6 h-36 w-full rounded-[var(--radius-sf)] sm:h-48" />}
         {event && (
-          <header className="mb-8 border-b border-[var(--color-house-raised)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <header className="mb-8 border-b border-[var(--color-line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-[12px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-semibold uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-[12px] tabular-nums text-[var(--color-primary)] font-semibold">
                 <span>{event.venue.name}</span>
                 <span>·</span>
                 <span>{event.venue.city}</span>
               </div>
 
-              <h1 className="text-[28px] sm:text-[38px] font-semibold text-[var(--color-bone)] leading-tight">
+              <h1 className="text-[28px] sm:text-[38px] font-semibold text-[var(--color-ink)] leading-tight">
                 {event.title}
               </h1>
 
-              <div className="text-[14px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)]">
+              <div className="text-[14px] font-[family-name:var(--font-interface)] text-[var(--color-muted)]">
                 {formattedDate} · Doors open at {event.doorsAt ? new Date(event.doorsAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : formattedTime} (Performance: {formattedTime})
               </div>
             </div>
 
             {/* Live seats remaining indicator */}
-            <div className="flex items-center gap-3 bg-[var(--color-house-raised)] border border-[var(--color-house-sunk)] px-4 py-2 rounded-[var(--radius-hw)] self-start md:self-auto">
+            <div className="flex items-center gap-3 bg-[var(--color-surface)] border border-[var(--color-line)] px-4 py-2 rounded-[var(--radius-hw)] self-start md:self-auto">
               <span className="w-2 h-2 rounded-full bg-[var(--color-ok)] shadow-[0_0_6px_rgba(111,214,182,0.8)] inline-block" />
-              <span className="font-[family-name:var(--font-register)] text-[13px] text-[var(--color-bone)]">
+              <span className="tabular-nums text-[13px] text-[var(--color-ink)]">
                 <strong>{availableCount}</strong> of {totalCount} seats available
               </span>
             </div>
@@ -229,14 +231,14 @@ export default function EventPage({ params }: { params: Promise<{ id: string }> 
 
         {/* Hold error message if race lost */}
         {holdMutation.isError && (
-          <div className="mb-6 p-4 border border-[var(--color-danger)] bg-[var(--color-house-raised)] rounded-[var(--radius-hw)] text-[var(--color-danger)] flex items-center justify-between">
+          <div className="mb-6 p-4 border border-[var(--color-danger)] bg-[var(--color-surface)] rounded-[var(--radius-hw)] text-[var(--color-danger)] flex items-center justify-between">
             <div>
               <strong>Hold Conflict:</strong> {holdMutation.error?.message}
             </div>
             <button
               type="button"
               onClick={() => holdMutation.reset()}
-              className="text-[12px] underline hover:text-[var(--color-bone)] ml-4"
+              className="text-[12px] underline hover:text-[var(--color-ink)] ml-4"
             >
               Dismiss
             </button>
@@ -246,12 +248,12 @@ export default function EventPage({ params }: { params: Promise<{ id: string }> 
         {/* Auditorium Hero Seat Map */}
         <section
           aria-label="Auditorium Seating Map"
-          className="w-full relative py-6 bg-[var(--color-house-sunk)]/60 rounded-[var(--radius-sf)] border border-[var(--color-house-raised)] shadow-2xl"
+          className="w-full relative py-6 bg-[var(--color-surface)] rounded-[var(--radius-sf)] border border-[var(--color-line)]"
         >
           {isSeatsLoading ? (
             <div className="py-24 text-center">
               <div className="sweep-line w-48 mx-auto h-[2px] mb-4" />
-              <span className="font-[family-name:var(--font-register)] text-[13px] text-[var(--color-bone-dim)]">
+              <span className="tabular-nums text-[13px] text-[var(--color-muted)]">
                 Assembling auditorium map…
               </span>
             </div>

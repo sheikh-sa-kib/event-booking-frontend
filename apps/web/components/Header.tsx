@@ -88,31 +88,31 @@ export function Header() {
     <>
       {/* Downtime Alert Banner per AppFlow.md §6.6 */}
       {health === 'down' && (
-        <div className="w-full bg-[var(--color-danger)] text-[var(--color-house)] px-4 py-1.5 text-center text-[12px] font-semibold font-[family-name:var(--font-interface)]">
+        <div className="w-full bg-[var(--color-danger)] text-[var(--color-surface)] px-4 py-1.5 text-center text-[12px] font-semibold font-[family-name:var(--font-interface)]">
           Booking system is temporarily unavailable. Seat maps are read-only.
         </div>
       )}
 
-      <header className="w-full border-b border-[var(--color-house-raised)] bg-[var(--color-house)]/90 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <header className="w-full border-b border-[var(--color-line)] bg-[var(--color-surface)]/90 backdrop-blur-md sticky top-0 z-30">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 md:px-8 h-16 gap-3 flex items-center justify-between">
           {/* Brand */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-8">
             <Link href="/" className="flex items-center gap-2 group">
-              <span className="font-[family-name:var(--font-marquee)] text-[22px] font-semibold text-[var(--color-bone)] group-hover:text-[var(--color-brass-bright)] transition-colors">
+              <span className="font-[family-name:var(--font-marquee)] text-[20px] sm:text-[22px] font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-primary-strong)] transition-colors">
                 SeatLock
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-brass)] inline-block mt-1" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] inline-block mt-1" />
             </Link>
 
             {/* Navigation links */}
-            <nav className="hidden sm:flex items-center gap-5 text-[14px] font-[family-name:var(--font-interface)]">
+            <nav className="flex items-center gap-3 sm:gap-6 whitespace-nowrap text-[14px] text-[14px] font-[family-name:var(--font-interface)]">
               <Link
                 href="/"
                 className={clsx(
                   'transition-colors',
                   pathname === '/'
-                    ? 'text-[var(--color-brass-bright)] font-semibold'
-                    : 'text-[var(--color-bone-dim)] hover:text-[var(--color-bone)]'
+                    ? 'text-[var(--color-primary)]'
+                    : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                 )}
               >
                 Events
@@ -124,14 +124,16 @@ export function Header() {
                   className={clsx(
                     'transition-colors flex items-center gap-1.5',
                     pathname === '/lab'
-                      ? 'text-[var(--color-brass-bright)] font-semibold'
-                      : 'text-[var(--color-bone-dim)] hover:text-[var(--color-bone)]'
+                      ? 'text-[var(--color-primary)]'
+                      : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                   )}
                 >
-                  <span>Chaos Lab</span>
-                  <span className="px-1.5 py-0.2 bg-[var(--color-velvet)] border border-[var(--color-brass-sunk)] text-[var(--color-brass-bright)] text-[10px] rounded-[var(--radius-hw)] font-[family-name:var(--font-register)]">
-                    /lab
-                  </span>
+                  <span>Lab</span>
+                </Link>
+              )}
+              {user && (
+                <Link href="/bookings" className={clsx('transition-colors', pathname.startsWith('/bookings') ? 'text-[var(--color-primary)]' : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]')}>
+                  Bookings
                 </Link>
               )}
               <Link
@@ -139,8 +141,8 @@ export function Header() {
                 className={clsx(
                   'transition-colors',
                   pathname === '/organizer'
-                    ? 'text-[var(--color-brass-bright)] font-semibold'
-                    : 'text-[var(--color-bone-dim)] hover:text-[var(--color-bone)]'
+                    ? 'text-[var(--color-primary)]'
+                    : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
                 )}
               >
                 Dashboard
@@ -150,31 +152,16 @@ export function Header() {
 
           {/* Right rail: Health dot + Auth status */}
           <div className="flex items-center gap-4 text-[13px] font-[family-name:var(--font-interface)]">
-            {/* System health indicator */}
-            <div className="flex items-center gap-1.5" title={`API Engine: ${health}`}>
-              <span
-                className={clsx(
-                  'w-2 h-2 rounded-full inline-block transition-colors',
-                  health === 'up' && 'bg-[var(--color-ok)] shadow-[0_0_8px_rgba(111,214,182,0.6)]',
-                  health === 'down' && 'bg-[var(--color-danger)] shadow-[0_0_8px_rgba(226,87,76,0.6)]',
-                  health === 'checking' && 'bg-[var(--color-warn)]'
-                )}
-              />
-              <span className="hidden md:inline text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)]">
-                {health === 'up' ? 'LIVE' : health === 'down' ? 'OFFLINE' : 'CHECKING'}
-              </span>
-            </div>
-
             {/* Auth / Profile */}
             {user ? (
               <div className="flex items-center gap-3">
-                <span className="text-[var(--color-bone)] font-medium text-[13px] hidden sm:inline">
+                <span className="text-[var(--color-ink)] font-medium text-[13px] hidden sm:inline">
                   {user.name || user.email}
                 </span>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="px-2.5 py-1 text-[12px] text-[var(--color-bone-dim)] hover:text-[var(--color-bone)] border border-[var(--color-house-raised)] hover:border-[var(--color-bone-faint)] rounded-[var(--radius-hw)] transition-colors cursor-pointer"
+                  className="px-2.5 py-1 text-[12px] text-[var(--color-muted)] hover:text-[var(--color-ink)] border border-[var(--color-line)] hover:border-[var(--color-faint)] rounded-[var(--radius-hw)] transition-colors cursor-pointer"
                 >
                   Sign out
                 </button>
@@ -183,13 +170,13 @@ export function Header() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/sign-in"
-                  className="px-3 py-1.5 text-[13px] text-[var(--color-bone)] hover:text-[var(--color-brass-bright)] transition-colors"
+                  className="whitespace-nowrap px-2 sm:px-3 py-1.5 text-[13px] text-[var(--color-ink)] hover:text-[var(--color-primary-strong)] transition-colors"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/sign-up"
-                  className="px-3 py-1.5 bg-[var(--color-house-raised)] hover:bg-[var(--color-velvet)] border border-[var(--color-brass-sunk)] text-[var(--color-brass-bright)] text-[12px] font-semibold rounded-[var(--radius-hw)] transition-colors"
+                  className="hidden sm:inline-block px-3 py-1.5 bg-[var(--color-surface)] hover:bg-[var(--color-primary-soft)] border border-[var(--color-line)] text-[var(--color-primary-strong)] text-[12px] font-semibold rounded-[var(--radius-hw)] transition-colors"
                 >
                   Register
                 </Link>

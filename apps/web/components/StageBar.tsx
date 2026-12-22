@@ -7,7 +7,7 @@ export function StageBar() {
       <div className="w-full relative flex items-center justify-center">
         <svg
           viewBox="0 0 800 64"
-          className="w-full h-12 stroke-[var(--color-brass)] fill-none"
+          className="w-full h-12 stroke-[var(--color-primary)] fill-none"
           preserveAspectRatio="none"
         >
           <path
@@ -18,9 +18,9 @@ export function StageBar() {
         </svg>
 
         {/* Stage label placed on top of the arc */}
-        <div className="absolute top-2 px-6 py-0.5 bg-[var(--color-house)] border border-[var(--color-brass-sunk)] rounded-full">
-          <span className="font-[family-name:var(--font-register)] text-[10px] uppercase tracking-[0.35em] text-[var(--color-brass-bright)] font-semibold">
-            S T A G E
+        <div className="absolute top-2 px-6 py-0.5 bg-[var(--color-surface)] border border-[var(--color-line)] rounded-full">
+          <span className="tabular-nums text-[10px] text-[var(--color-primary-strong)] font-semibold">
+            Stage
           </span>
         </div>
       </div>

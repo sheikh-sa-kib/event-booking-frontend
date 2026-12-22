@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage' });
+const body = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
 
 export const metadata: Metadata = {
-  title: 'SeatLock | Contention-Proof Event Booking',
-  description: 'Event booking system demonstrating database concurrency, row-level locking, and idempotency.',
+  title: 'SeatLock | Book your exact seat',
+  description: 'Pick your seat on a live map for concerts and theatre in Dhaka. Held seats cannot be sold to anyone else.',
 };
 
 import { Providers } from './providers';
@@ -15,16 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Archivo:wght@400;500;600;700&family=Martian+Mono:wght@400;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-screen bg-[var(--color-house)] text-[var(--color-bone)] font-[family-name:var(--font-interface)] antialiased flex flex-col">
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen bg-[var(--color-surface)] text-[var(--color-ink)] font-[family-name:var(--font-interface)] antialiased flex flex-col">
         <Providers>
           <Header />
           <main className="flex-1 w-full">{children}</main>

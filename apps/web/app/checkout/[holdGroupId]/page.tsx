@@ -137,19 +137,19 @@ export default function CheckoutPage({
   if (isExpired || (!isLoading && groupHolds.length === 0)) {
     return (
       <main className="w-full min-h-[80vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full p-8 bg-[var(--color-house-raised)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-center shadow-2xl">
-          <div className="w-12 h-12 rounded-full bg-[var(--color-danger)]/10 text-[var(--color-danger)] flex items-center justify-center mx-auto mb-4 text-2xl font-bold font-[family-name:var(--font-register)]">
+        <div className="max-w-md w-full p-8 bg-[var(--color-surface)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-center shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-[var(--color-danger)]/10 text-[var(--color-danger)] flex items-center justify-center mx-auto mb-4 text-2xl font-bold tabular-nums">
             ✕
           </div>
-          <h1 className="text-[26px] font-semibold text-[var(--color-bone)] mb-2 font-[family-name:var(--font-display)]">
+          <h1 className="text-[26px] font-semibold text-[var(--color-ink)] mb-2 font-[family-name:var(--font-display)]">
             Your hold expired
           </h1>
-          <p className="text-[14px] text-[var(--color-bone-dim)] mb-6 font-[family-name:var(--font-interface)]">
+          <p className="text-[14px] text-[var(--color-muted)] mb-6 font-[family-name:var(--font-interface)]">
             Seats were returned to the general pool for other patrons. Pick your seats again to continue.
           </p>
           <Link
             href="/"
-            className="inline-block w-full py-3 bg-[var(--color-brass)] hover:bg-[var(--color-brass-bright)] text-[var(--color-house)] font-[family-name:var(--font-interface)] font-semibold rounded-[var(--radius-sm)] transition-colors text-center"
+            className="inline-block w-full py-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-strong)] text-[var(--color-surface)] font-[family-name:var(--font-interface)] font-semibold rounded-[var(--radius-sm)] transition-colors text-center"
           >
             Return to Performances
           </Link>
@@ -162,7 +162,7 @@ export default function CheckoutPage({
     return (
       <main className="w-full min-h-[80vh] flex flex-col items-center justify-center px-4">
         <div className="sweep-line w-48 h-[2px] mb-4" />
-        <span className="font-[family-name:var(--font-register)] text-[13px] text-[var(--color-bone-dim)]">
+        <span className="tabular-nums text-[13px] text-[var(--color-muted)]">
           Retrieving held seats…
         </span>
       </main>
@@ -180,7 +180,7 @@ export default function CheckoutPage({
       <div className="max-w-[540px] mx-auto mb-6">
         <Link
           href="/"
-          className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)] hover:text-[var(--color-brass-bright)] transition-colors inline-flex items-center gap-1"
+          className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-muted)] hover:text-[var(--color-primary-strong)] transition-colors inline-flex items-center gap-1"
         >
           ← Cancel and return
         </Link>
@@ -188,14 +188,14 @@ export default function CheckoutPage({
 
       {/* Payment Error Banner if card declined (402) */}
       {paymentError && (
-        <div className="max-w-[540px] mx-auto mb-6 p-4 bg-[var(--color-house-raised)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-[var(--color-danger)] flex items-center justify-between text-[13px]">
+        <div className="max-w-[540px] mx-auto mb-6 p-4 bg-[var(--color-surface)] border border-[var(--color-danger)] rounded-[var(--radius-hw)] text-[var(--color-danger)] flex items-center justify-between text-[13px]">
           <div>
             <strong>Payment Declined:</strong> {paymentError}
           </div>
           <button
             type="button"
             onClick={() => setPaymentError(null)}
-            className="text-[12px] underline ml-4 hover:text-[var(--color-bone)]"
+            className="text-[12px] underline ml-4 hover:text-[var(--color-ink)]"
           >
             Dismiss
           </button>
@@ -207,15 +207,11 @@ export default function CheckoutPage({
         urgency={urgency}
         childrenTop={
           <div className="flex flex-col gap-4">
-            <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-semibold uppercase tracking-widest">
-              Admit Reservation
-            </div>
-
             <div>
-              <h1 className="text-[26px] sm:text-[30px] font-semibold text-[var(--color-bone)] leading-snug font-[family-name:var(--font-display)]">
+              <h1 className="text-[26px] sm:text-[30px] font-semibold text-[var(--color-ink)] leading-snug font-[family-name:var(--font-display)]">
                 {firstHold?.eventTitle}
               </h1>
-              <p className="text-[13px] text-[var(--color-bone-dim)] mt-1 font-[family-name:var(--font-interface)]">
+              <p className="text-[13px] text-[var(--color-muted)] mt-1 font-[family-name:var(--font-interface)]">
                 {new Date(firstHold?.startsAt ?? '').toLocaleDateString('en-US', {
                   weekday: 'short',
                   day: 'numeric',
@@ -228,8 +224,8 @@ export default function CheckoutPage({
             </div>
 
             {/* Seats and pricing breakdown */}
-            <div className="border-t border-[var(--color-house-sunk)] pt-4 mt-2 flex flex-col gap-2">
-              <div className="text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider">
+            <div className="border-t border-[var(--color-line)] pt-4 mt-2 flex flex-col gap-2">
+              <div className="text-[12px] tabular-nums text-[var(--color-faint)]">
                 Selected Seats
               </div>
 
@@ -237,23 +233,23 @@ export default function CheckoutPage({
                 {groupHolds.map((h) => (
                   <div
                     key={h.seatId}
-                    className="flex items-center gap-2 bg-[var(--color-house-sunk)] border border-[var(--color-house-raised)] px-3 py-1.5 rounded-[var(--radius-sm)]"
+                    className="flex items-center gap-2 bg-[var(--color-sunk)] border border-[var(--color-line)] px-3 py-1.5 rounded-[var(--radius-sm)]"
                   >
-                    <span className="font-[family-name:var(--font-register)] font-bold text-[13px] text-[var(--color-bone)]">
+                    <span className="tabular-nums font-bold text-[13px] text-[var(--color-ink)]">
                       {h.seatLabel}
                     </span>
-                    <span className="text-[12px] text-[var(--color-brass)] font-[family-name:var(--font-register)]">
+                    <span className="text-[12px] text-[var(--color-primary)] tabular-nums">
                       ৳{(h.priceCents / 100).toFixed(0)}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between border-t border-[var(--color-house-sunk)] pt-3 mt-2">
-                <span className="text-[14px] font-[family-name:var(--font-interface)] text-[var(--color-bone-dim)]">
+              <div className="flex items-center justify-between border-t border-[var(--color-line)] pt-3 mt-2">
+                <span className="text-[14px] font-[family-name:var(--font-interface)] text-[var(--color-muted)]">
                   Total Due
                 </span>
-                <span className="text-[24px] font-bold text-[var(--color-brass-bright)] font-[family-name:var(--font-register)]">
+                <span className="text-[24px] font-bold text-[var(--color-primary-strong)] tabular-nums">
                   ৳{totalBdt}
                 </span>
               </div>
@@ -272,7 +268,7 @@ export default function CheckoutPage({
                   onUrgencyChange={setUrgency}
                   className="text-[34px] sm:text-[42px] font-bold"
                 />
-                <span className="text-[12px] text-[var(--color-bone-dim)] font-[family-name:var(--font-interface)] mt-1">
+                <span className="text-[12px] text-[var(--color-muted)] font-[family-name:var(--font-interface)] mt-1">
                   seats held until{' '}
                   {new Date(expiresAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
                 </span>
@@ -285,7 +281,7 @@ export default function CheckoutPage({
                 type="button"
                 disabled={bookMutation.isPending || isExpired}
                 onClick={() => bookMutation.mutate()}
-                className="w-full sm:w-auto flex-1 py-3 px-6 bg-[var(--color-brass)] hover:bg-[var(--color-brass-bright)] disabled:opacity-50 text-[var(--color-house)] font-[family-name:var(--font-interface)] font-semibold rounded-[var(--radius-sm)] transition-colors shadow-lg text-[14px]"
+                className="w-full sm:w-auto flex-1 py-3 px-6 bg-[var(--color-primary)] hover:bg-[var(--color-primary-strong)] disabled:opacity-50 text-[var(--color-surface)] font-[family-name:var(--font-interface)] font-semibold rounded-[var(--radius-sm)] transition-colors shadow-lg text-[14px]"
               >
                 {bookMutation.isPending ? 'Processing payment…' : `Pay ৳${totalBdt}`}
               </button>
@@ -294,7 +290,7 @@ export default function CheckoutPage({
                 type="button"
                 disabled={releaseMutation.isPending || bookMutation.isPending}
                 onClick={() => releaseMutation.mutate()}
-                className="w-full sm:w-auto py-3 px-4 text-[13px] text-[var(--color-bone-dim)] hover:text-[var(--color-danger)] font-[family-name:var(--font-interface)] transition-colors"
+                className="w-full sm:w-auto py-3 px-4 text-[13px] text-[var(--color-muted)] hover:text-[var(--color-danger)] font-[family-name:var(--font-interface)] transition-colors"
               >
                 Release seats
               </button>

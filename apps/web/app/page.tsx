@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { EventCard, EventCardData } from '@/components/EventCard';
 
@@ -10,7 +9,7 @@ interface EventsResponse {
 }
 
 export default function HomePage() {
-  const { data, isLoading, error } = useQuery<EventsResponse>({
+  const { data, isLoading, error, refetch } = useQuery<EventsResponse>({
     queryKey: ['events'],
     queryFn: async () => {
       const res = await fetch('/api/events');
@@ -19,61 +18,50 @@ export default function HomePage() {
     },
   });
 
+  // Lead with something that can still be booked
+  const events = data?.items ?? [];
+  const featured = events.find((e) => e.status === 'on_sale' && e.availableSeats > 0);
+  const ordered = featured ? [featured, ...events.filter((e) => e !== featured)] : events;
+
   return (
-    <div className="w-full min-h-screen py-10 px-4 sm:px-6 md:px-8 max-w-[1160px] mx-auto">
-      {/* Hero Marquee Title per Design.md §4.1 & §9 */}
-      <section className="mb-12 border-b border-[var(--color-house-raised)] pb-8">
-        <div className="flex flex-col gap-2 max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-brass)] inline-block" />
-            <span className="font-[family-name:var(--font-register)] text-[12px] uppercase tracking-widest text-[var(--color-brass)] font-semibold">
-              Dhaka Theatre & Arts Guild
-            </span>
-          </div>
+    <div className="mx-auto w-full max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14 md:px-8">
+      <header className="mb-10 max-w-2xl">
+        <h1 className="text-[36px] font-extrabold leading-[1.05] sm:text-[56px]">Pick the exact seat you want</h1>
+        <p className="mt-4 text-[16px] leading-relaxed text-[var(--color-muted)] sm:text-[18px]">
+          Concerts and theatre in Dhaka, on a live seat map. A seat you hold is yours for 10 minutes and cannot be sold to anyone else.
+        </p>
+      </header>
 
-          <h1 className="text-[36px] sm:text-[48px] font-semibold text-[var(--color-bone)] leading-[1.05] tracking-[-0.02em]">
-            Upcoming Performances
-          </h1>
-
-          <p className="text-[15px] sm:text-[16px] text-[var(--color-bone-dim)] font-[family-name:var(--font-interface)] leading-[1.6]">
-            Every seat is held under row-level database locks and exclusion constraints.
-            Select an event to view the live auditorium map.
-          </p>
-        </div>
-      </section>
-
-      {/* Loading sweep line (ZERO SPINNERS per Design rules) */}
       {isLoading && (
-        <div className="w-full my-8">
-          <div className="sweep-line w-full h-[2px]" />
-          <div className="text-center text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] mt-3">
-            Loading playbill…
+        <div role="status">
+          <div className="sweep-line mb-3 rounded-full" />
+          <p className="mb-6 text-[14px] text-[var(--color-muted)]">
+            Loading events. After a quiet spell the server can take up to a minute to wake up.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-[360px] rounded-[var(--radius-sf)] bg-[var(--color-sunk)]" />
+            ))}
           </div>
         </div>
       )}
 
-      {/* Error state */}
       {error && (
-        <div className="p-6 border border-[var(--color-danger)] bg-[var(--color-house-raised)] rounded-[var(--radius-hw)] text-[var(--color-danger)] my-8">
-          <h2 className="text-[18px] font-semibold mb-1">Failed to load events</h2>
-          <p className="text-[14px] text-[var(--color-bone-dim)]">
-            Could not reach the booking engine. Ensure the API server is running.
-          </p>
+        <div role="alert" className="rounded-[var(--radius-sf)] border border-[var(--color-danger)] bg-[var(--color-surface)] p-6">
+          <h2 className="text-[20px] font-bold">Events did not load</h2>
+          <p className="mt-1 text-[15px] text-[var(--color-muted)]">The booking server did not answer. It may still be waking up.</p>
+          <button type="button" onClick={() => refetch()} className="mt-4 rounded-[var(--radius-hw)] bg-[var(--color-primary)] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[var(--color-primary-strong)]">
+            Try again
+          </button>
         </div>
       )}
 
-      {/* Marquee list of events (stacked strips, not cards) */}
-      {data?.items && (
-        <section
-          aria-label="Events Marquee"
-          className="border-t border-[var(--color-house-raised)] divide-y divide-[var(--color-house-raised)]"
-        >
-          {data.items.length === 0 ? (
-            <div className="py-16 text-center text-[var(--color-bone-dim)] font-[family-name:var(--font-marquee)] text-[20px]">
-              No performances currently on sale.
-            </div>
+      {data && (
+        <section aria-label="Events" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {ordered.length === 0 ? (
+            <p className="col-span-full py-16 text-center text-[18px] text-[var(--color-muted)]">No events are on sale right now.</p>
           ) : (
-            data.items.map((event) => <EventCard key={event.id} event={event} />)
+            ordered.map((event) => <EventCard key={event.id} event={event} featured={event === featured} />)
           )}
         </section>
       )}

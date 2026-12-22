@@ -124,15 +124,15 @@ export default function ChaosLabPage() {
       {isRunning && <div className="sweep-line w-full h-[2px] fixed top-16 left-0 z-50" />}
 
       {/* Header */}
-      <div className="mb-8 border-b border-[var(--color-house-raised)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="mb-8 border-b border-[var(--color-line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-semibold uppercase tracking-widest mb-1">
+          <div className="text-[11px] tabular-nums text-[var(--color-primary)] font-semibold mb-1">
             Contention Lab & Benchmarking
           </div>
-          <h1 className="text-[32px] sm:text-[40px] font-semibold text-[var(--color-bone)] font-[family-name:var(--font-display)]">
+          <h1 className="text-[32px] sm:text-[40px] font-semibold text-[var(--color-ink)] font-[family-name:var(--font-display)]">
             Chaos Lab
           </h1>
-          <p className="text-[14px] text-[var(--color-bone-dim)] mt-1 font-[family-name:var(--font-interface)]">
+          <p className="text-[14px] text-[var(--color-muted)] mt-1 font-[family-name:var(--font-interface)]">
             Stress-test row-level locking strategies against concurrent stampedes for a single seat
           </p>
         </div>
@@ -142,13 +142,13 @@ export default function ChaosLabPage() {
             type="button"
             disabled={isRunning}
             onClick={handleResetLab}
-            className="py-2 px-3 bg-[var(--color-house-raised)] hover:bg-[var(--color-house-sunk)] text-[var(--color-bone-dim)] hover:text-[var(--color-bone)] rounded-[var(--radius-sm)] border border-[var(--color-house-sunk)] text-[12px] font-[family-name:var(--font-interface)] transition-colors"
+            className="py-2 px-3 bg-[var(--color-surface)] hover:bg-[var(--color-sunk)] text-[var(--color-muted)] hover:text-[var(--color-ink)] rounded-[var(--radius-sm)] border border-[var(--color-line)] text-[12px] font-[family-name:var(--font-interface)] transition-colors"
           >
             Reset Lab Event
           </button>
           <Link
             href="/"
-            className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-brass)] hover:underline"
+            className="text-[13px] font-[family-name:var(--font-interface)] text-[var(--color-primary)] hover:underline"
           >
             ← Back to Performances
           </Link>
@@ -158,14 +158,14 @@ export default function ChaosLabPage() {
       {/* Interactive Controls Bar */}
       <section
         aria-label="Contention Experiment Controls"
-        className="mb-8 p-6 bg-[var(--color-house-raised)] border border-[var(--color-house-sunk)] rounded-[var(--radius-hw)] shadow-xl flex flex-col md:flex-row md:items-end justify-between gap-6"
+        className="mb-8 p-6 bg-[var(--color-surface)] border border-[var(--color-line)] rounded-[var(--radius-hw)] shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 flex-1">
           {/* Strategy Selector */}
           <div>
             <label
               htmlFor="strategy-select"
-              className="block text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase tracking-wider mb-2 font-semibold"
+              className="block text-[12px] tabular-nums text-[var(--color-muted)] mb-2 font-semibold"
             >
               Locking Strategy
             </label>
@@ -174,7 +174,7 @@ export default function ChaosLabPage() {
               value={strategy}
               disabled={isRunning}
               onChange={(e) => setStrategy(e.target.value as any)}
-              className="w-full bg-[var(--color-house-sunk)] border border-[var(--color-house-raised)] text-[var(--color-bone)] rounded-[var(--radius-sm)] px-3 py-2 text-[14px] font-[family-name:var(--font-interface)] focus:outline-none focus:border-[var(--color-brass)]"
+              className="w-full bg-[var(--color-sunk)] border border-[var(--color-line)] text-[var(--color-ink)] rounded-[var(--radius-sm)] px-3 py-2 text-[14px] font-[family-name:var(--font-interface)] focus:outline-none focus:border-[var(--color-primary)]"
             >
               <option value="constraint">constraint (Partial Unique Index — Default)</option>
               <option value="pessimistic">pessimistic (SELECT ... FOR UPDATE)</option>
@@ -187,7 +187,7 @@ export default function ChaosLabPage() {
           <div>
             <label
               htmlFor="concurrency-select"
-              className="block text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase tracking-wider mb-2 font-semibold"
+              className="block text-[12px] tabular-nums text-[var(--color-muted)] mb-2 font-semibold"
             >
               Parallel Contenders
             </label>
@@ -198,10 +198,10 @@ export default function ChaosLabPage() {
                   type="button"
                   disabled={isRunning}
                   onClick={() => setConcurrency(c)}
-                  className={`flex-1 py-2 px-3 rounded-[var(--radius-sm)] text-[13px] font-[family-name:var(--font-register)] font-bold transition-all ${
+                  className={`flex-1 py-2 px-3 rounded-[var(--radius-sm)] text-[13px] tabular-nums font-bold transition-all ${
                     concurrency === c
-                      ? 'bg-[var(--color-brass)] text-[var(--color-house)] shadow-md'
-                      : 'bg-[var(--color-house-sunk)] text-[var(--color-bone-dim)] hover:text-[var(--color-bone)] border border-[var(--color-house-raised)]'
+                      ? 'bg-[var(--color-primary)] text-[var(--color-surface)] shadow-md'
+                      : 'bg-[var(--color-sunk)] text-[var(--color-muted)] hover:text-[var(--color-ink)] border border-[var(--color-line)]'
                   }`}
                 >
                   {c}
@@ -212,10 +212,10 @@ export default function ChaosLabPage() {
 
           {/* Seat Pool Size */}
           <div>
-            <span className="block text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)] uppercase tracking-wider mb-2 font-semibold">
+            <span className="block text-[12px] tabular-nums text-[var(--color-faint)] mb-2 font-semibold">
               Available Seats in Pool
             </span>
-            <div className="py-2 px-3 bg-[var(--color-house-sunk)]/50 border border-[var(--color-house-raised)] rounded-[var(--radius-sm)] text-[13px] font-[family-name:var(--font-register)] text-[var(--color-brass)] font-bold">
+            <div className="py-2 px-3 bg-[var(--color-sunk)]/50 border border-[var(--color-line)] rounded-[var(--radius-sm)] text-[13px] tabular-nums text-[var(--color-primary)] font-bold">
               1 Seat (&quot;The Last Seat&quot;)
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function ChaosLabPage() {
             type="button"
             disabled={isRunning}
             onClick={handleTriggerStampede}
-            className="w-full md:w-auto py-3 px-8 bg-[var(--color-brass)] hover:bg-[var(--color-brass-bright)] disabled:opacity-50 text-[var(--color-house)] font-[family-name:var(--font-interface)] font-bold rounded-[var(--radius-sm)] transition-all shadow-lg text-[14px]"
+            className="w-full md:w-auto py-3 px-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-strong)] disabled:opacity-50 text-[var(--color-surface)] font-[family-name:var(--font-interface)] font-bold rounded-[var(--radius-sm)] transition-all shadow-lg text-[14px]"
           >
             {isRunning ? 'Running Stampede…' : 'Trigger Stampede →'}
           </button>
@@ -238,7 +238,7 @@ export default function ChaosLabPage() {
       {verdict && (
         <section
           aria-label="Experiment Verdict"
-          className={`mb-8 p-6 sm:p-8 rounded-[var(--radius-hw)] border shadow-2xl transition-all duration-500 ${
+          className={`mb-8 p-6 sm:p-8 rounded-[var(--radius-hw)] border shadow-sm transition-all duration-500 ${
             verdict.oversell > 0
               ? 'bg-[var(--color-danger)]/10 border-[var(--color-danger)]'
               : 'bg-[var(--color-ok)]/10 border-[var(--color-ok)]'
@@ -246,87 +246,87 @@ export default function ChaosLabPage() {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
             <div>
-              <div className="text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase tracking-wider mb-1">
+              <div className="text-[12px] tabular-nums text-[var(--color-muted)] mb-1">
                 Strategy Verdict: [{verdict.strategy}] under {verdict.concurrency} Contenders
               </div>
               <div className="flex items-center gap-3">
                 <span
-                  className={`text-[36px] sm:text-[44px] font-extrabold font-[family-name:var(--font-register)] ${
+                  className={`text-[36px] sm:text-[44px] font-extrabold tabular-nums ${
                     verdict.oversell > 0 ? 'text-[var(--color-danger)]' : 'text-[var(--color-ok)]'
                   }`}
                 >
                   OVERSELL: {verdict.oversell}
                 </span>
                 {verdict.oversell === 0 ? (
-                  <span className="px-2.5 py-1 rounded bg-[var(--color-ok)]/20 text-[var(--color-ok)] text-[12px] font-[family-name:var(--font-register)] font-bold">
+                  <span className="px-2.5 py-1 rounded bg-[var(--color-ok)]/20 text-[var(--color-ok)] text-[12px] tabular-nums font-bold">
                     Zero Contention Oversell Verified
                   </span>
                 ) : (
-                  <span className="px-2.5 py-1 rounded bg-[var(--color-danger)]/20 text-[var(--color-danger)] text-[12px] font-[family-name:var(--font-register)] font-bold">
+                  <span className="px-2.5 py-1 rounded bg-[var(--color-danger)]/20 text-[var(--color-danger)] text-[12px] tabular-nums font-bold">
                     Race Condition Exploited
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="text-right text-[13px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)]">
-              <div>Total Run Time: <strong className="text-[var(--color-bone)]">{verdict.durationMs}ms</strong></div>
-              <div>Simulated Pool: <strong className="text-[var(--color-brass)]">1 Seat</strong></div>
+            <div className="text-right text-[13px] tabular-nums text-[var(--color-muted)]">
+              <div>Total Run Time: <strong className="text-[var(--color-ink)]">{verdict.durationMs}ms</strong></div>
+              <div>Simulated Pool: <strong className="text-[var(--color-primary)]">1 Seat</strong></div>
             </div>
           </div>
 
           {/* Metric Matrix */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 pt-6 text-center">
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 Granted (Wins)
               </div>
-              <div className="text-[24px] font-bold text-[var(--color-ok)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[24px] font-bold text-[var(--color-ok)] tabular-nums mt-1">
                 {verdict.granted}
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 Conflicts (409)
               </div>
-              <div className="text-[24px] font-bold text-[var(--color-bone)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[24px] font-bold text-[var(--color-ink)] tabular-nums mt-1">
                 {verdict.conflicts}
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 5xx Errors
               </div>
-              <div className="text-[24px] font-bold text-[var(--color-bone-dim)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[24px] font-bold text-[var(--color-muted)] tabular-nums mt-1">
                 {verdict.errors}
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 p50 Latency
               </div>
-              <div className="text-[20px] font-bold text-[var(--color-brass)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[20px] font-bold text-[var(--color-primary)] tabular-nums mt-1">
                 {verdict.p50Ms}ms
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 p95 Latency
               </div>
-              <div className="text-[20px] font-bold text-[var(--color-brass)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[20px] font-bold text-[var(--color-primary)] tabular-nums mt-1">
                 {verdict.p95Ms}ms
               </div>
             </div>
 
-            <div className="p-3 bg-[var(--color-house-sunk)] rounded-[var(--radius-sm)]">
-              <div className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)] uppercase">
+            <div className="p-3 bg-[var(--color-sunk)] rounded-[var(--radius-sm)]">
+              <div className="text-[11px] tabular-nums text-[var(--color-muted)]">
                 p99 Latency
               </div>
-              <div className="text-[20px] font-bold text-[var(--color-brass)] font-[family-name:var(--font-register)] mt-1">
+              <div className="text-[20px] font-bold text-[var(--color-primary)] tabular-nums mt-1">
                 {verdict.p99Ms}ms
               </div>
             </div>
@@ -335,20 +335,20 @@ export default function ChaosLabPage() {
       )}
 
       {/* Monospace Lab Console (Design.md §10) */}
-      <section aria-label="Console Telemetry Stream" className="rounded-[var(--radius-hw)] overflow-hidden border border-[var(--color-house-sunk)] shadow-2xl">
-        <div className="bg-[var(--color-house-sunk)] px-4 py-2 flex items-center justify-between border-b border-[var(--color-house-raised)]">
-          <div className="flex items-center gap-2 text-[12px] font-[family-name:var(--font-register)] text-[var(--color-bone-dim)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-brass)]" />
+      <section aria-label="Console Telemetry Stream" className="rounded-[var(--radius-hw)] overflow-hidden border border-[var(--color-line)] shadow-sm">
+        <div className="bg-[var(--color-sunk)] px-4 py-2 flex items-center justify-between border-b border-[var(--color-line)]">
+          <div className="flex items-center gap-2 text-[12px] tabular-nums text-[var(--color-muted)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--color-primary)]" />
             <span>Telemetry Stream</span>
           </div>
-          <span className="text-[11px] font-[family-name:var(--font-register)] text-[var(--color-bone-faint)]">
+          <span className="text-[11px] tabular-nums text-[var(--color-faint)]">
             SSE Connection
           </span>
         </div>
 
-        <div className="p-4 bg-[var(--color-house-sunk)]/80 text-[13px] font-[family-name:var(--font-register)] text-[var(--color-bone)] min-h-[200px] max-h-[350px] overflow-y-auto flex flex-col gap-1.5">
+        <div className="p-4 bg-[var(--color-sunk)]/80 text-[13px] tabular-nums text-[var(--color-ink)] min-h-[200px] max-h-[350px] overflow-y-auto flex flex-col gap-1.5">
           {logs.length === 0 ? (
-            <span className="text-[var(--color-bone-faint)] italic">
+            <span className="text-[var(--color-faint)] italic">
               Select strategy and click &quot;Trigger Stampede&quot; to execute live contention benchmark…
             </span>
           ) : (
@@ -360,7 +360,7 @@ export default function ChaosLabPage() {
                     ? 'text-[var(--color-ok)]'
                     : line.includes('✗')
                     ? 'text-[var(--color-danger)]'
-                    : 'text-[var(--color-bone)]'
+                    : 'text-[var(--color-ink)]'
                 }
               >
                 {line}
