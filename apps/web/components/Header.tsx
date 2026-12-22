@@ -117,20 +117,23 @@ export function Header() {
               >
                 Events
               </Link>
-              <Link
-                href="/lab"
-                className={clsx(
-                  'transition-colors flex items-center gap-1.5',
-                  pathname === '/lab'
-                    ? 'text-[var(--color-brass-bright)] font-semibold'
-                    : 'text-[var(--color-bone-dim)] hover:text-[var(--color-bone)]'
-                )}
-              >
-                <span>Chaos Lab</span>
-                <span className="px-1.5 py-0.2 bg-[var(--color-velvet)] border border-[var(--color-brass-sunk)] text-[var(--color-brass-bright)] text-[10px] rounded-[var(--radius-hw)] font-[family-name:var(--font-register)]">
-                  /lab
-                </span>
-              </Link>
+              {/* The lab is disabled by the API in production, so only link it in development */}
+              {process.env.NODE_ENV !== 'production' && (
+                <Link
+                  href="/lab"
+                  className={clsx(
+                    'transition-colors flex items-center gap-1.5',
+                    pathname === '/lab'
+                      ? 'text-[var(--color-brass-bright)] font-semibold'
+                      : 'text-[var(--color-bone-dim)] hover:text-[var(--color-bone)]'
+                  )}
+                >
+                  <span>Chaos Lab</span>
+                  <span className="px-1.5 py-0.2 bg-[var(--color-velvet)] border border-[var(--color-brass-sunk)] text-[var(--color-brass-bright)] text-[10px] rounded-[var(--radius-hw)] font-[family-name:var(--font-register)]">
+                    /lab
+                  </span>
+                </Link>
+              )}
               <Link
                 href="/organizer"
                 className={clsx(
