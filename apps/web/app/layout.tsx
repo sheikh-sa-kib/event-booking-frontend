@@ -21,6 +21,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-[var(--color-surface)] text-[var(--color-ink)] font-[family-name:var(--font-interface)] antialiased flex flex-col">
+        {/* Wakes the free Render backend early; it sleeps after 15 idle minutes. */}
+        <img src="https://event-booking-backend-rp8h.onrender.com/healthz" alt="" hidden />
         <Providers>
           <Header />
           <main className="flex-1 w-full">{children}</main>
